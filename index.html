@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JA_SOLUTECH | ELEGANCIA ORO Y CARBÓN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables CSS (ORO / ÁMBAR Y NEGRO CARBÓN - ESTÉTICA ELEGANTE) */
+        :root {
+            --primary-color: #FFD700; /* Oro Puro (Elegancia) */
+            --primary-shadow: 0 0 8px rgba(255, 215, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.5);
+            --secondary-color: #FF8C00; /* Ámbar/Naranja Oscuro (Contraste) */
+            --bg-color: #121212; /* Negro Carbón Profundo */
+            --accent-color: #212121; /* Fondo secundario más oscuro */
+            --glass-color: rgba(33, 33, 33, 0.7); /* Glassmorphism Gris Oscuro */
+            --text-color: #f0f0f0; /* Gris muy claro */
+            --secondary-text-color: #a0a0a0; /* Gris para detalles */
+            --font-tech: 'Orbitron', sans-serif;
+            --transition-speed: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --whatsapp-color: #25D366;
+        }
+
+        /* ------------------------------------------- */
+        /* ESTILOS DE ANIMACIÓN DE INICIO */
+        /* ------------------------------------------- */
+        /* El body comienza oculto */
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-tech);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            
+            /* Propiedades iniciales para la animación */
+            opacity: 0; 
+            transition: opacity 1.5s ease-out; /* Duración de la animación */
+        }
+        
+        /* Clase añadida por JavaScript al cargar la página */
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* ------------------------------------------- */
+        /* RESTO DE ESTILOS (Sin cambios en funcionalidad) */
+        /* ------------------------------------------- */
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2:after { content: " | "; color: var(--secondary-color); margin-left: 10px; }
+        h2:before { content: " | "; color: var(--secondary-color); margin-right: 10px; }
+
+
+        /* ENCABEZADO (HEADER) */
+        header {
+            background-color: var(--accent-color);
+            padding: 3rem 1rem 4rem;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        header img {
+            max-width: 300px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px var(--primary-color));
+            animation: logoPulse 2s infinite alternate; /* Animación de pulso para el logo */
+        }
+        
+        @keyframes logoPulse {
+            from { opacity: 0.9; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        header h1 {
+            font-size: 3rem; /* Título ajustado */
+            letter-spacing: 3px;
+            margin-top: 1rem;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .tagline {
+            font-style: normal;
+            color: var(--secondary-color);
+            margin-top: 2rem;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            background-color: var(--glass-color);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--secondary-color);
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+            border-radius: 10px;
+        }
+
+        /* NAVEGACIÓN (NAV) */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 1.8rem;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--secondary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: var(--transition-speed);
+            position: relative;
+            padding: 5px 10px;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 8px var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        nav a:after, nav a:before { content: ''; position: absolute; transition: all 0.5s; }
+        nav a:before { top: 0; left: 0; width: 0; height: 1px; background: var(--secondary-color); }
+        nav a:after { bottom: 0; right: 0; width: 0; height: 1px; background: var(--secondary-color); }
+        nav a:hover:before { width: 100%; }
+        nav a:hover:after { width: 100%; }
+
+        /* SECCIÓN SERVICIOS - Tarjetas Glassmorphism */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background-color: var(--glass-color);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) rotateX(2deg);
+            box-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: block;
+            text-shadow: 0 0 10px var(--primary-color);
+            animation: iconPulse 1s infinite alternate;
+        }
+        
+        @keyframes iconPulse {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        .service-card p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        /* SECCIÓN NOSOTROS Y CONTACTO - Diseño de Marco de Datos */
+        #nosotros p, #contacto p {
+            background-color: var(--accent-color);
+            padding: 3rem;
+            border-radius: 5px;
+            border: 2px solid var(--secondary-color);
+            box-shadow: 0 0 10px var(--secondary-color);
+            font-size: 1.2rem;
+        }
+
+        #contacto a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+        
+        #contacto a:hover {
+            color: var(--secondary-text-color);
+            text-decoration: underline;
+        }
+
+        /* PIE DE PÁGINA (FOOTER) */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--accent-color);
+            border-top: 5px solid var(--secondary-color);
+            color: var(--secondary-text-color);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.7);
+        }
+        
+        /* BOTÓN FLOTANTE DE WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--whatsapp-color);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--whatsapp-color);
+        }
+        
+        .whatsapp-float i {
+            margin-top: 15px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header img { max-width: 200px; }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+            .whatsapp-float i {
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body id="page-body">
+
+    <header>
+        <img src="Gemini_Generated_Image_g2d13g2d13g2d13g.jpg" alt="Logo JA_SOLUTECH">
+        
+        <h1>JA_SOLUTECH</h1> 
+<p>Soluciones de Vanguardia, Conciencia e Identidad Global.</p>
+        <div class="tagline">
+            “Diseño de élite, tecnología avanzada. Un futuro forjado en **Oro** y **Carbón**.”
+        </div>
+    </header>
+
+    <nav>
+        <a href="#servicios"><i class="fas fa-microchip"></i> Módulos</a>
+        <a href="#nosotros"><i class="fas fa-code-branch"></i> Matriz</a>
+        <a href="#contacto"><i class="fas fa-link"></i> Enlace</a>
+    </nav>
+
+    <section id="servicios">
+        <h2>Módulos de Solución</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <i class="fas fa-brain"></i>
+                <p>Desarrollo de prototipos con IA, visión computacional y PLN</p>
+            </div>
+            
+            <div class="service-card">
+                <i class="fas fa-gem"></i>
+                <p>Diseño de branding alienígena y logos únicos</p>
+            </div>
+            
+            <div class="service-card">
+                <i class="fas fa-headset"></i>
+                <p>Chatbots multicanal con integración avanzada</p>
+            </div>
+            
+            <div class="service-card">
+                <i class="fas fa-server"></i>
+                <p>Soluciones SaaS para educación, entretenimiento y empresas</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <h2>Matriz de Operaciones</h2>
+        <p>Fundada por <strong>Jonnathan Arango</strong>, JA_SOLUTECH es una marca identitaria global que fusiona tecnología, inclusión y estética radical. Nuestra misión es entregar prototipos memorables que impacten y se diferencien en el mercado, utilizando metodologías de desarrollo ágiles y una visión audaz del futuro.</p>
+    </section>
+
+    <section id="contacto">
+        <h2>Enlace Directo</h2>
+        <p>
+            <i class="fas fa-envelope"></i> 📧 **Protocolo de Contacto:** <a href="mailto:solutechja@gmail.com">solutechja@gmail.com</a>
+            <br><br>
+            <i class="fab fa-whatsapp"></i> 📱 **WhatsApp Directo:** <a href="https://wa.me/573128591013" target="_blank">312 859 1013</a>
+            <br><br>
+            <i class="fas fa-map-marker-alt"></i> 📍 **Unidad de Operaciones:** Cali, Colombia
+        </p>
+    </section>
+
+    <footer>
+        <p>Transmisión de datos encriptada. &copy; 2025 JA_SOLUTECH. Todos los derechos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/573128591013" class="whatsapp-float" target="_blank" title="Contacta por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Añade la clase 'loaded' al cuerpo después de que el DOM esté completamente cargado.
+            // Esto activa la transición CSS de opacidad 0 a 1.
+            document.getElementById("page-body").classList.add("loaded");
+        });
+    </script>
+
+</body>
+</html>
